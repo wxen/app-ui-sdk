@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="332" viewBox="0 0 1100 332" role="img" aria-label="The same controls on different displays">
+<rect fill="#18191D" width="1100" height="332" rx="26"/>
+<g font-family="Inter, Arial, Hiragino Sans, PingFang SC, sans-serif">
+<text x="44" y="55" font-family="monospace" fill="#bdbfc7" font-size="19">app-ui-sdk   /   01</text>
+<text x="44" y="115" fill="white" font-size="35" font-weight="600">The same controls on different displays</text>
+<g transform="translate(44 156)"><rect width="324" height="131" rx="16" fill="#f5dbb2"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">01</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">Read a theme</text><text x="19" y="106" fill="#292C34" font-size="16">Colors, type and spacing</text></g>
+<g transform="translate(388 156)"><rect width="324" height="131" rx="16" fill="#aecbff"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">02</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">Choose material</text><text x="19" y="106" fill="#292C34" font-size="16">Liquid Glass or system material</text></g>
+<g transform="translate(732 156)"><rect width="324" height="131" rx="16" fill="#aedbcb"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">03</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">Check contrast</text><text x="19" y="106" fill="#292C34" font-size="16">Use a solid surface when needed</text></g>
+</g>
+</svg>

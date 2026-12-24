@@ -1,0 +1,17 @@
+/apple/
+.DS_Store
+.private/
+.env*
+*.key
+*.proxy
+*.log
+*.db
+*.db-*
+*.sqlite*
+.build/
+build/
+out/
+xcuserdata/
+.swiftpm/
+__pycache__/
+*.pyc

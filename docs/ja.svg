@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="332" viewBox="0 0 1100 332" role="img" aria-label="表示環境に合わせた操作面">
+<rect fill="#18191D" width="1100" height="332" rx="26"/>
+<g font-family="Inter, Arial, Hiragino Sans, PingFang SC, sans-serif">
+<text x="44" y="55" font-family="monospace" fill="#bdbfc7" font-size="19">app-ui-sdk   /   01</text>
+<text x="44" y="115" fill="white" font-size="35" font-weight="600">表示環境に合わせた操作面</text>
+<g transform="translate(44 156)"><rect width="324" height="131" rx="16" fill="#f5dbb2"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">01</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">テーマを読む</text><text x="19" y="106" fill="#292C34" font-size="16">色、書体、行間</text></g>
+<g transform="translate(388 156)"><rect width="324" height="131" rx="16" fill="#aecbff"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">02</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">素材を選ぶ</text><text x="19" y="106" fill="#292C34" font-size="16">Liquid Glass またはシステム素材</text></g>
+<g transform="translate(732 156)"><rect width="324" height="131" rx="16" fill="#aedbcb"/><text x="19" y="32" fill="#33373E" font-size="15" font-weight="700">03</text><text x="19" y="71" fill="#16181C" font-size="23" font-weight="600">コントラストを確認</text><text x="19" y="106" fill="#292C34" font-size="16">必要に応じて単色に切り替え</text></g>
+</g>
+</svg>

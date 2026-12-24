@@ -1,0 +1,19 @@
+# app-ui-sdk
+
+[English](README.en.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+
+SwiftUI 向けのチャット UI と持ち運べるテーマ設定です。テーマは JSON データとして端末に保存します。
+
+![表示環境に合わせた操作面](docs/ja.svg)
+
+Swift Package Manager で AppUI を追加します。`ChatTheme` で書体、余白、色を管理し、入力欄に `.chatSurface(theme)` を適用します。`EffortScale` はモデルの設定に接続します。
+
+## ローカルで試す
+
+```sh
+swift test
+```
+
+iOS 17 と macOS 14 以降に対応します。26 以降の SDK でビルドすると、新しい OS で Liquid Glass が使えます。アクセシビリティ設定が優先されます。
+
+[仕様とメンテナンス](docs/design.md) · [変更履歴](CHANGELOG.md) · [MIT ライセンス](LICENSE)

@@ -1,0 +1,6 @@
+{
+  "surface": "glass", "appearance": "system", "typeface": "system",
+  "accent": "#2466D7", "paper": "#FCFCFD", "night": "#161619",
+  "textSize": 17, "radius": 21, "lineGap": 5, "contentWidth": 766,
+  "tintedMessages": false, "showToolActivity": true, "reduceMotion": false
+}
