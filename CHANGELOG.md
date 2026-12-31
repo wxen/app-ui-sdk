@@ -6,7 +6,8 @@
 - Added a separate local read-aloud projection that retains visible link labels, code and list order. It has no speech, account or networking dependency.
 - Keep empty code blocks and empty link labels silent. A visible bare URL still reads as text.
 - Added a continuous plain-text projection for native selection across paragraphs and tables. Local speech keeps its separate list and spacing rules.
-- Verified with Swift 6.4.2 and Xcode 27.2 on Apple silicon. The twelve Swift package tests passed. The package type-checked for iOS 17, 18 and 27.2.
+- Added three display weights for inline emphasis and bounded list depth. New and older themes without an explicit choice use subtle emphasis. Heading styles stay under host control.
+- Verified with Swift 6.4.2 and Xcode 27.2 on Apple silicon. The twenty Swift package tests passed. The package type-checked for iOS 17, 18 and 27.2.
 
 ## 0.1.0 · 2026-12-24 UTC
 

@@ -10,7 +10,7 @@ Install the AppUI library with Swift Package Manager. Use `ChatTheme` for type, 
 
 ## Display and read a reply
 
-Use [ReplyMarkdown](docs/replies.md) for headings, lists, tables and local read-aloud text. Pass a fragment boundary from the streaming buffer so a split in the middle of a sentence cannot create a heading. `ReplyTypography` uses semibold emphasis and underlines links even with a monochrome accent.
+Use [ReplyMarkdown](docs/replies.md) for headings, nested lists, tables, selectable text and local speech. Pass the streaming boundary so a split inside a sentence cannot create a heading. Choose standard, subtle or plain emphasis with `ChatTheme.replyEmphasis`. The default is subtle. Links retain a visible underline.
 
 ## Try it locally
 

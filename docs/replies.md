@@ -20,6 +20,26 @@ let sample = ReplyTypography.display(rows[0].text, size: 17, design: .default)
 
 For a first fragment, omit the boundary. The host owns the growing tail, code-fence state, gesture handling and selection. A heading ends at a physical line break. Body text keeps its normal weight even when no blank line follows the heading. Only the caller knows the actual point size and selected typeface. Supply these to the display function for each row.
 
+## Text weight and list structure
+
+A theme contains an optional JSON key named `replyEmphasis`. A missing or unknown value resolves to `subtle`. Explicit choices survive a theme round trip. Supply the selected value for inline text in paragraphs, list items and ordinary table cells. Keep a separate heading and column-header style.
+
+```swift
+let theme = ChatTheme(replyEmphasis: .subtle)
+let excerpt = ReplyTypography.display("Review **one** detail.", size: 17,
+                                      design: theme.design, emphasis: theme.replyEmphasis)
+```
+
+| Value | In-text appearance |
+| --- | --- |
+| `standard` | Semibold. The three-argument display call retains this behavior for compatibility. |
+| `subtle` | Medium weight. |
+| `plain` | Inherit the body font. Only the strong intent on the displayed copy is cleared. |
+
+The host sets structural headings independently. A font family may have fewer distinct weights. Link destinations, underlines, code, italics, message text and speech remain independent of the selected weight.
+
+For an item, use `paragraph.listDepth` to inset the complete row. Depths 0, 1 and 2 denote the root, its children and grandchildren. Marker text retains the item's number. A two- to four-space increase relative to the current marker can introduce a child. A blank line and four spaces can instead introduce a literal block. Very deep indentation is bounded or shown literally. At a streaming boundary that starts a new physical line, the absence of a previous marker can leave the exact depth uncertain until the reply settles.
+
 ## Completed replies
 
 1. Split the original reply with `ReplyMarkdown.fenced(_:)`. Odd entries contain a language line followed by literal code. Display the payload as code, preserving its operators.
@@ -29,7 +49,7 @@ For a first fragment, omit the boundary. The host owns the growing tail, code-fe
 
 ## Plain-text selection
 
-Use `ReplyMarkdown.plainText(_:)` for one read-only text surface. It preserves paragraph breaks and list markers, keeps code literal, separates table cells with tabs and includes visible link labels. Keep the original source available in a separate view. Reset the selected range when changing representations. Source offsets are not valid offsets in the projection.
+Use `ReplyMarkdown.plainText(_:)` for one read-only text surface. It preserves paragraph breaks, nested indentation and list markers, keeps code literal, separates table cells with tabs and includes visible link labels. Keep the original source available in a separate view. Reset the selected range when changing representations. Source offsets are not valid offsets in the projection.
 
 ## Local reading
 
