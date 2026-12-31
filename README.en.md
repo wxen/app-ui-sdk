@@ -8,6 +8,10 @@ An adaptive chat surface and portable theme values for SwiftUI applications. Use
 
 Install the AppUI library with Swift Package Manager. Use `ChatTheme` for type, spacing and color, apply `.chatSurface(theme)` to the composer and bind `EffortScale` to your own model controls.
 
+## Display and read a reply
+
+Use [ReplyMarkdown](docs/replies.md) for headings, lists, tables and local read-aloud text. Pass a fragment boundary from the streaming buffer so a split in the middle of a sentence cannot create a heading. `ReplyTypography` uses semibold emphasis and underlines links even with a monochrome accent.
+
 ## Try it locally
 
 ```sh

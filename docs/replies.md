@@ -1,0 +1,44 @@
+# Native reply text
+
+Use the Apple platforms supported by AppUI. The input stays in the app. These functions take values, perform no I/O, start no audio and retain no chat records.
+
+## During generation
+
+A stream can pause or split anywhere. Boundary metadata distinguishes a new paragraph from the middle of a sentence. For example, a line fragment beginning with a hash is ordinary prose if it follows a word on the same physical line.
+
+```swift
+import AppUI
+import SwiftUI
+
+let earlier = "Search for "
+let incoming = "# tag\n### Details\nCheck the original."
+let boundary = ReplyMarkdown.Seam.after(earlier, next: incoming)
+let rows = ReplyMarkdown.paragraphs(incoming, streaming: true, seam: boundary)
+assert(rows.map(\.style) == [.body, .heading(3), .body])
+let sample = ReplyTypography.display(rows[0].text, size: 17, design: .default)
+```
+
+For a first fragment, omit the boundary. The host owns the growing tail, code-fence state, gesture handling and selection. A heading ends at a physical line break. Body text keeps its normal weight even when no blank line follows the heading. Only the caller knows the actual point size and selected typeface. Supply these to the display function for each row.
+
+## Completed replies
+
+1. Split the original reply with `ReplyMarkdown.fenced(_:)`. Odd entries contain a language line followed by literal code. Display the payload as code, preserving its operators.
+2. Pass each prose entry to `blocks(_:)`. Each table supplies the original source, column alignment, header and body cells. Render a cell with `inline(_:)` or `ReplyTypography.display(_:size:design:)`. Only activate a link through the host's own destination handling.
+3. For table accessibility, use `spokenValue(_:under:)` to retain the cell's own links while adding its column label once. Use `spoken(_:under:)` for a string label.
+4. Pass each remaining prose block through `paragraphs(_:streaming:seam:)`. Distinguish body text, headings, list items and literal fallback. Preserve the original source for editing, exact copy, replay and export.
+
+## Local reading
+
+```swift
+let markdown = "### Next step\n- Check **two** [records](https://example.org/doc)."
+let words = ReplyMarkdown.readingText(markdown)
+assert(words == "Next step\nCheck two records.")
+```
+
+A readable link label replaces its Markdown destination. Inline code remains visible. Fenced code retains its literal payload. Ordered list numbers remain in place. Tabs separate table cells, and newlines separate rows. Call the function away from the UI thread for long messages, then check that the selected message is still current before starting local speech. Keep local-only notices and provider request budgets in the host.
+
+## Limits
+
+The package targets common chat replies. Ambiguous input such as an unspaced product inside ordinary emphasis may display literally. Special formatting may settle when the complete paragraph arrives. It does not evaluate code, resolve citations or render equations.
+
+A prose fragment falls back to literal text above 12,000 UTF-8 bytes while streaming or 65,536 bytes when complete. A large number of individual lines and blocks also triggers a literal tail. Table detection is bounded by input, line and cell counts. Reading text falls back to the original string above 65,536 UTF-8 bytes or when a projection would be empty. Use the returned text only within the intended local display or reading boundary. This formatting operation is not a redaction mechanism.

@@ -8,6 +8,10 @@
 
 通过 Swift Package Manager 安装 AppUI。用 `ChatTheme` 管理字体、间距和色彩，为输入框添加 `.chatSurface(theme)`，再把 `EffortScale` 绑定到模型档位。
 
+## 显示与朗读回复
+
+用 [ReplyMarkdown](docs/replies.md) 处理标题、列表、表格和本机朗读文字。流式显示时传入分段位置，避免把一句话的后半截误判为标题。`ReplyTypography` 使用半粗体强调重点，单色主题下也用下划线标出链接。
+
 ## 本地验证
 
 ```sh

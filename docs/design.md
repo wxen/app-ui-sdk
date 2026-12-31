@@ -1,6 +1,6 @@
 # Integration and maintenance
 
-Use `https://github.com/wxen/app-ui-sdk.git` or its [Gitee mirror](https://gitee.com/wxever/app-ui-sdk) as a source dependency, or vendor the two Swift files under Sources/AppUI along with the license. Record the upstream commit. A library can also be used by path in Package.swift with `.package(path: "../app-ui-sdk")`.
+Use `https://github.com/wxen/app-ui-sdk.git` or its [Gitee mirror](https://gitee.com/wxever/app-ui-sdk) as a source dependency, or vendor the Swift files under Sources/AppUI along with the license. Record the upstream commit. A library can also be used by path in Package.swift with `.package(path: "../app-ui-sdk")`.
 
 ```swift
 import AppUI
@@ -23,6 +23,10 @@ struct ComposerBar: View {
 Encode a theme with JSONEncoder. Decode it with JSONDecoder. Use the sample [theme.json](theme.json) to share values. Missing properties use the default theme. Unknown fields have no effect and invalid enums or malformed colors fail decoding. Color strings contain six hexadecimal sRGB digits. Limits are 13–26 points for the base text size, 0–14 points for additional line spacing, 4–32 points for corners and 500–1160 points for preferred reading width. Hosts should apply Dynamic Type scaling after choosing the base size and cap the layout at available width. Use `Ink.foreground` against solid swatches. Check the final result again over wallpaper or translucent material.
 
 Put glass on navigation and input controls, keep the reading area clear, and make actions usable with transparency and motion disabled. Do not stack multiple blur effects. Keyboard and assistive input should reach the same actions as touch. The application owns the selected model, the meaning of effort levels and any platform icon changes.
+
+## Reply rendering
+
+The [reply guide](replies.md) covers the display boundary between generated text and the next preview fragment. Keep original messages in the client. Only pass a derived reading to a local speech engine.
 
 ## Engineering notes
 

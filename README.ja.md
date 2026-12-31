@@ -8,6 +8,10 @@ SwiftUI 向けのチャット UI と持ち運べるテーマ設定です。テ�
 
 Swift Package Manager で AppUI を追加します。`ChatTheme` で書体、余白、色を管理し、入力欄に `.chatSurface(theme)` を適用します。`EffortScale` はモデルの設定に接続します。
 
+## 返信の表示と読み上げ
+
+[ReplyMarkdown](docs/replies.md) で見出し、リスト、表、端末内で読み上げるテキストを扱えます。ストリーミング中に区切り位置を渡すと、文の途中が見出しになるのを防げます。`ReplyTypography` は強調箇所をセミボールドにし、モノクロのテーマでもリンクに下線を表示します。
+
 ## ローカルで試す
 
 ```sh

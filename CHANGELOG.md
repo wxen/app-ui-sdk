@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased · 2026-12-31 UTC
+
+- Added reusable, bounded Apple reply markup, heading and list boundaries, explicit emphasis, numeric operator preservation and table accessibility text.
+- Added a separate local read-aloud projection that retains visible link labels, code and list order. It has no speech, account or networking dependency.
+- Verified with Swift 6.4.2 and Xcode 27.2 on Apple silicon. The ten Swift package tests passed. The package type-checked for iOS 17, 18 and 27.2.
+
 ## 0.1.0 · 2026-12-24 UTC
 
 - Added bounded JSON themes, adaptive native material and an accessible discrete effort control. Swift 6.4.2, Xcode 27.2. Four Swift tests passed on macOS, including a sweep of 16,828 sRGB values.
