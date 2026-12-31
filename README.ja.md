@@ -12,6 +12,8 @@ Swift Package Manager で AppUI を追加します。`ChatTheme` で書体、余
 
 [ReplyMarkdown](docs/replies.md) で見出し、入れ子のリスト、表、段落をまたぐ選択、端末での読み上げを扱えます。ストリーミング中に区切り位置を渡すと、文の途中が見出しになるのを防げます。`ChatTheme.replyEmphasis` は標準、控えめ、見出しのみの 3 段階で、初期設定は控えめです。リンクには下線が残ります。
 
+[ReplyTableIndex](docs/replies.md#inspect-a-table) で表に表示された文字を端末上で絞り込み、行を並べ替えられます。大きな整数や小数の精度を保ち、元の回答と行順を変更しません。
+
 ## ローカルで試す
 
 ```sh

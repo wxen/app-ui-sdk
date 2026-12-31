@@ -12,6 +12,8 @@
 
 用 [ReplyMarkdown](docs/replies.md) 处理标题、分层列表、表格、跨段选择和本机朗读。流式显示时传入分段位置，避免把一句话的后半截误判为标题。用 `ChatTheme.replyEmphasis` 在标准、轻柔和仅标题间切换，默认轻柔。链接保留下划线。
 
+用 [ReplyTableIndex](docs/replies.md#inspect-a-table) 在本机筛选表格的可见文字、调整行序。大整数和小数保留原精度，回复原文和原始行序不变。
+
 ## 本地验证
 
 ```sh

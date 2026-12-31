@@ -12,6 +12,8 @@ Install the AppUI library with Swift Package Manager. Use `ChatTheme` for type, 
 
 Use [ReplyMarkdown](docs/replies.md) for headings, nested lists, tables, selectable text and local speech. Pass the streaming boundary so a split inside a sentence cannot create a heading. Choose standard, subtle or plain emphasis with `ChatTheme.replyEmphasis`. The default is subtle. Links retain a visible underline.
 
+Use [ReplyTableIndex](docs/replies.md#inspect-a-table) to filter visible cells and order rows locally. Decimal values keep their precision, including large integer IDs. The original text and row order stay intact.
+
 ## Try it locally
 
 ```sh

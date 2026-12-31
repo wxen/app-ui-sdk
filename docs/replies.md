@@ -61,6 +61,31 @@ assert(words == "Next step\nCheck two records.")
 
 A readable link label replaces its Markdown destination. Inline code remains visible. Fenced code retains its literal payload. Ordered list numbers remain in place. Tabs separate table cells, and newlines separate rows. Call the function away from the UI thread for long messages, then check that the selected message is still current before starting local speech. Keep local-only notices and provider request budgets in the host.
 
+## Inspect a table
+
+Open a separate table view from a completed reply. Supply only the characters already displayed in the cells. This keeps link destinations and Markdown commands out of search results.
+
+```swift
+func visibleRows(_ table: ReplyMarkdown.Table, search: String) -> [[String]] {
+    let text = table.rows.map { row in
+        row.map { String(ReplyMarkdown.inline($0).characters) }
+    }
+    guard let first = text.first,
+          let index = ReplyTableIndex(header: first, rows: Array(text.dropFirst())) else { return [] }
+    return index.indices(matching: search, sortedBy: 1).map { index.rows[$0] }
+}
+```
+
+Build the index once when the user opens the table. Keep it local to the view. Pass no sort column to restore the original order while retaining the filter. A returned index is zero-based and excludes the header. A query matches a substring in any visible cell after trimming the query and lowercasing both sides.
+
+A column keeps its type throughout filtering. The full column must contain at least one nonempty value and every nonempty value must qualify. Numeric columns allow a leading minus and decimal digits with an optional decimal fraction. Sorting compares the original digits without floating-point conversion. An identifier with a leading zero, an exponent, a unit or a thousands separator keeps the column in text mode. Dates require a valid calendar date from year 0001 to 9999 in YYYY-MM-DD form. Text sorts by Unicode scalar value. Empty cells come last in both directions. Ties keep their original order.
+
+The index accepts 2 to 16 columns and at least one data row. Headers count toward the 256-cell and 262,144 UTF-8 byte limits. Uneven or oversized input returns nil. Always keep the original reply for copy, speech, export and model history.
+
+## Show a quotation
+
+A paragraph with `quoted` set represents a single explicitly marked quotation line. Draw the indication beside its text. Selection and speech use the visible words. Unspaced comparisons, isolated quantities, literal code and mid-line streaming fragments keep their operators. A quoted sentence starting with a four-digit year and 年 can retain its quotation formatting when it ends in sentence punctuation.
+
 ## Limits
 
 The package targets common chat replies. Ambiguous input such as an unspaced product inside ordinary emphasis may display literally. Special formatting may settle when the complete paragraph arrives. It does not evaluate code, resolve citations or render equations.
