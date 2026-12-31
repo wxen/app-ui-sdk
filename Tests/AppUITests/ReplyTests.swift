@@ -72,6 +72,31 @@ final class ReplyTests: XCTestCase {
         XCTAssertEqual(Reply.spoken(map, under: map), "Map")
     }
 
+    func testContinuousPlainTextForSelection() {
+        let raw = """
+        ## 試印
+        **価格：**10~20 元。
+
+        - [说明](https://example.org/hidden)
+        - 长**2 + 宽**2
+        3. Recheck
+        7. Save
+
+        Item | Price
+        --- | ---
+        A | 15
+        ~~~swift
+        let text = "**verbatim**"
+        ~~~
+        完成 👩🏽‍💻
+        """
+        let plain = Reply.plainText(raw)
+        XCTAssertEqual(plain, "試印\n価格：10~20 元。\n\n• 说明\n• 长**2 + 宽**2\n3. Recheck\n7. Save\n\nItem\tPrice\nA\t15\n\nlet text = \"**verbatim**\"\n\n完成 👩🏽‍💻")
+        XCTAssertEqual(Reply.readingText(raw), "試印\n価格：10~20 元。\n说明\n长**2 + 宽**2\n3. Recheck\n7. Save\nItem\tPrice\nA\t15\nlet text = \"**verbatim**\"\n完成 👩🏽‍💻")
+        XCTAssertTrue(raw.contains("https://example.org/hidden"))
+        XCTAssertEqual(Reply.plainText("alpha\n\nbeta"), "alpha\n\nbeta")
+    }
+
     func testEmptyLabelDoesNotExposeItsDestination() {
         for input in ["[ ](https://example.org/hidden)", "[](https://example.org/doc)",
                       "~~~swift\n~~~", "~~~"] {

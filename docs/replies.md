@@ -27,6 +27,10 @@ For a first fragment, omit the boundary. The host owns the growing tail, code-fe
 3. For table accessibility, use `spokenValue(_:under:)` to retain the cell's own links while adding its column label once. Use `spoken(_:under:)` for a string label.
 4. Pass each remaining prose block through `paragraphs(_:streaming:seam:)`. Distinguish body text, headings, list items and literal fallback. Preserve the original source for editing, exact copy, replay and export.
 
+## Plain-text selection
+
+Use `ReplyMarkdown.plainText(_:)` for one read-only text surface. It preserves paragraph breaks and list markers, keeps code literal, separates table cells with tabs and includes visible link labels. Keep the original source available in a separate view. Reset the selected range when changing representations. Source offsets are not valid offsets in the projection.
+
 ## Local reading
 
 ```swift
