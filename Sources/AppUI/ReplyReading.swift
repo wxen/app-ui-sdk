@@ -8,7 +8,8 @@ public extension ReplyMarkdown {
     ///
     /// Links contribute their label. Code stays literal. List numbers and
     /// table cells keep their order. Keep the source separately for copying.
-    /// Oversized or empty projections fall back to the original string.
+    /// Oversized inputs fall back to the original string. A recognized
+    /// empty label or code block must never expand into its hidden source.
     static func readingText(_ source: String) -> String {
         guard !source.isEmpty, source.utf8.count <= 65_536 else { return source }
         guard source.utf8.contains(where: { byte in
@@ -49,7 +50,7 @@ public extension ReplyMarkdown {
             }
         }
         let result = sections.joined(separator: "\n")
-        return result.contains(where: { !$0.isWhitespace }) ? result : source
+        return result.contains(where: { !$0.isWhitespace }) ? result : ""
     }
 }
 #endif

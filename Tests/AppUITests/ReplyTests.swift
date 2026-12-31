@@ -72,8 +72,19 @@ final class ReplyTests: XCTestCase {
         XCTAssertEqual(Reply.spoken(map, under: map), "Map")
     }
 
+    func testEmptyLabelDoesNotExposeItsDestination() {
+        for input in ["[ ](https://example.org/hidden)", "[](https://example.org/doc)",
+                      "~~~swift\n~~~", "~~~"] {
+            XCTAssertEqual(Reply.readingText(input), "")
+        }
+        let visible = "https://example.org/manual"
+        XCTAssertEqual(Reply.readingText(visible), visible)
+        XCTAssertEqual(Reply.readingText("~~~text\n" + visible + "\n~~~"), visible)
+        XCTAssertEqual(Reply.readingText("A [source](https://example.org/manual) here."), "A source here.")
+    }
+
     func testPlainAndOversizedTextAreStable() {
-        for input in ["", "  ", "Normal text.\r\n第二行", "👩🏽‍💻", "**", "~~~", String(repeating: "**文**", count: 12_000)] {
+        for input in ["", "  ", "Normal text.\r\n第二行", "👩🏽‍💻", "**", String(repeating: "**文**", count: 12_000)] {
             XCTAssertEqual(Reply.readingText(input), input)
         }
         let long = "### title\n" + String(repeating: "文", count: 4_000)
